@@ -1,0 +1,134 @@
+*rex-themes.txt*  Every Rex theme variant, as a Neovim colorscheme.
+
+==============================================================================
+CONTENTS                                                    *rex-themes-contents*
+
+    1. Introduction ................ |rex-themes-introduction|
+    2. Usage ....................... |rex-themes-usage|
+    3. Options ..................... |rex-themes-options|
+    4. API ......................... |rex-themes-api|
+    5. Variants .................... |rex-themes-variants|
+
+==============================================================================
+1. INTRODUCTION                                          *rex-themes-introduction*
+
+rex-themes packages all of Rex's theme variants as Neovim colorschemes built
+from the same base16 palettes Rex renders its panes with, so the editor and the
+terminal around it agree on every color.
+
+Highlight groups are rendered by RRethy/base16-nvim, which also covers
+treesitter, LSP, diagnostics and common plugin integrations. The palettes are
+derived from Rex's own themes.json by scripts/sync.py; nothing is hand-written.
+
+==============================================================================
+2. USAGE                                                        *rex-themes-usage*
+
+    :colorscheme rex-juniper-smoke
+
+`rex/<variant>` works too, for the older Rex theme naming:
+
+    :colorscheme rex/juniper-smoke
+
+Or from Lua:
+
+    require("rex-themes").load("juniper-smoke")
+
+With a plugin manager, declare base16-nvim as a dependency:
+
+>lua
+    {
+      "rawnly/rex-themes",
+      priority = 1000,
+      dependencies = { "RRethy/base16-nvim" },
+      opts = { transparent = true, theme = "juniper-smoke" },
+    }
+<
+
+==============================================================================
+3. OPTIONS                                                    *rex-themes-options*
+
+`require("rex-themes").setup({ ... })`                       *rex-themes.setup()*
+
+    theme          string   Variant to apply during setup. Default: none.
+    transparent    boolean  Clear the editor background so Rex's own
+                            background shows through. Default: `false`.
+
+Call `setup()` before `:colorscheme`, since the theme and transparency are
+read at load time.
+
+==============================================================================
+4. API                                                          *rex-themes-api*
+
+`require("rex-themes").list()`                                 *rex-themes.list()*
+    Every variant name, sorted.
+
+`require("rex-themes").title(name)`                           *rex-themes.title()*
+    Display name for a variant: "silver-point-light" -> "Silver Point Light".
+
+`require("rex-themes").by_background(bg)`             *rex-themes.by_background()*
+    Variants whose background is "light" or "dark".
+
+`require("rex-themes").palettes`                          *rex-themes.palettes*
+    Table keyed by variant. Each entry holds `title`, `background`, the base16
+    slots Neovim renders with (`colors`), Rex's 16 `ansi` colors, `selection`
+    (`{ fg, bg }`), and `cursor`/`cursorText`. Rex's cursor and selection are
+    applied to Cursor, TermCursor and Visual on load.
+
+`require("rex-themes").load(name)`                             *rex-themes.load()*
+    Activate a variant.
+
+`require("rex-themes").pick()`                                 *rex-themes.pick()*
+    Pick a variant through `vim.ui.select()`.
+
+                                                                   *:RexTheme*
+`:RexTheme [name]`  Switch to a Rex theme, or pick one when no name is given.
+                    Completes variant names.
+
+==============================================================================
+5. VARIANTS                                                *rex-themes-variants*
+
+Rex ships 41 variants; `rex-` prefixed names are the colorscheme names.
+
+    rex-abyssal-trench            Abyssal Trench
+    rex-alpine-milk               Alpine Milk
+    rex-basalt-shore              Basalt Shore
+    rex-buttercream-diner         Buttercream Diner
+    rex-cathode-amber             Cathode Amber
+    rex-charcoal-atelier          Charcoal Atelier
+    rex-cinder-peak               Cinder Peak
+    rex-coastal-linen             Coastal Linen
+    rex-cobalt-foundry            Cobalt Foundry
+    rex-ember-hollow              Ember Hollow
+    rex-glacier-mint              Glacier Mint
+    rex-heliotrope-haze           Heliotrope Haze
+    rex-ink-meridian              Ink Meridian
+    rex-ivory-gallery             Ivory Gallery
+    rex-juniper-smoke             Juniper Smoke
+    rex-lavender-postcard         Lavender Postcard
+    rex-merino-dark               Merino Dark
+    rex-merino-light              Merino Light
+    rex-midnight-tundra           Midnight Tundra
+    rex-misty-forest              Misty Forest
+    rex-moss-cathedral            Moss Cathedral
+    rex-neon-arcade               Neon Arcade
+    rex-newsprint-fog             Newsprint Fog
+    rex-nocturne-rose             Nocturne Rose
+    rex-orchard-breeze            Orchard Breeze
+    rex-oxblood-library           Oxblood Library
+    rex-peach-veranda             Peach Veranda
+    rex-petrol-lagoon             Petrol Lagoon
+    rex-phosphor-archive          Phosphor Archive
+    rex-polar-aurora              Polar Aurora
+    rex-porcelain-morning         Porcelain Morning
+    rex-roasted-umber             Roasted Umber
+    rex-saffron-nightfall         Saffron Nightfall
+    rex-silver-point-dark         Silver Point Dark
+    rex-silver-point-light        Silver Point Light
+    rex-sonoran-dusk              Sonoran Dusk
+    rex-static-noir               Static Noir
+    rex-sunlit-parchment          Sunlit Parchment
+    rex-terracotta-noon           Terracotta Noon
+    rex-velvet-dusk               Velvet Dusk
+    rex-whitby-bay                Whitby Bay
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
