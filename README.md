@@ -137,16 +137,19 @@ own `themes.json`, and `scripts/sync.py` derives every palette, colorscheme file
 and the variant list in the help file from it:
 
 ```sh
-make sync                                              # regenerate from data/
-python3 scripts/sync.py --themes-json                  # re-snapshot from Rex.app first
-python3 scripts/sync.py --themes-json /path/to/themes.json
-make fmt    # stylua over the hand-written Lua (generated files are excluded)
-make test   # loads all 41 variants in a headless Neovim and checks the groups
+mise run sync      # regenerate everything from data/rex-themes.json
+mise run snapshot  # re-snapshot from Rex.app's themes.json first, then regenerate
+mise run test      # load all 41 variants in a headless Neovim and check the groups
+mise run fmt       # stylua over the hand-written Lua (generated files are excluded)
+mise run check     # what CI runs
 ```
+
+`python3 scripts/sync.py --themes-json /path/to/themes.json` snapshots from
+somewhere other than the installed Rex.app.
 
 The full themes.json ships inside the app at
 `/Applications/Rex.app/Contents/Resources/SuperUI_SuperDesignTokens.bundle/Contents/Resources/themes.json`.
-`make test` needs `RRethy/base16-nvim` installed (or `BASE16_NVIM` set to its
+`mise run test` needs `RRethy/base16-nvim` installed (or `BASE16_NVIM` set to its
 path).
 
 ## Credits

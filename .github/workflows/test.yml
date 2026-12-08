@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: jdx/mise-action@v2
+
       - uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
@@ -20,13 +22,9 @@ jobs:
         run: git clone --depth 1 https://github.com/RRethy/base16-nvim "$RUNNER_TEMP/base16-nvim"
 
       - name: Check formatting
-        uses: JohnnyMorganz/stylua-action@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          version: latest
-          args: --check lua plugin tests
+        run: mise run check
 
       - name: Test
         env:
           BASE16_NVIM: ${{ runner.temp }}/base16-nvim
-        run: make test
+        run: mise run test

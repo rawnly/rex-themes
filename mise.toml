@@ -1,0 +1,22 @@
+[tools]
+stylua = "latest"
+
+[tasks.test]
+description = "load all 41 variants in a headless Neovim and check the groups"
+run = "nvim --headless --clean -u tests/minimal.lua"
+
+[tasks.sync]
+description = "regenerate palettes, colors files and the help list from data/rex-themes.json"
+run = "python3 scripts/sync.py"
+
+[tasks.snapshot]
+description = "re-snapshot data/rex-themes.json from Rex.app's themes.json, then regenerate"
+run = "python3 scripts/sync.py --themes-json"
+
+[tasks.fmt]
+description = "format the hand-written Lua (generated files are excluded)"
+run = "stylua lua plugin tests"
+
+[tasks.check]
+description = "format check, what CI runs"
+run = "stylua --check lua plugin tests"
