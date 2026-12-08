@@ -1,6 +1,6 @@
 # rex-themes
 
-Every [Rex](https://github.com/superlogical/rex) theme variant, as a Neovim
+Every [Rex][rex] theme variant, as a Neovim
 colorscheme. 41 variants: 27 dark, 14 light.
 
 ![all 41 variants, rendered by Neovim](assets/rex-themes.jpg)
@@ -151,10 +151,12 @@ path).
 
 ## Credits
 
-Palettes: [Rex](https://github.com/superlogical/rex). Highlight definitions:
+Palettes: [Rex][rex]. Highlight definitions:
 [RRethy/base16-nvim](https://github.com/RRethy/base16-nvim) (MIT), by Chris
 Kempson's base16 scheme.
 
 ## License
 
 MIT
+
+[rex]: https://www.superlogical.com/rex
